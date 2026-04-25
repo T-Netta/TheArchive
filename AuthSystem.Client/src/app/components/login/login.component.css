@@ -1,0 +1,132 @@
+/* Container for the whole page */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #121212; /* Matches Dashboard */
+}
+
+/* The Login/Register Box */
+.auth-card {
+  background: rgba(30, 30, 30, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid #333;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 450px;
+  padding: 40px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.auth-title {
+  color: #D4AF37; /* Library Gold */
+  font-family: 'Georgia', serif;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.auth-subtitle {
+  color: #D4AF37;
+  text-align: center;
+  font-size: 0.9rem;
+  margin-bottom: 30px;
+}
+
+/* Form Inputs */
+.form-label {
+  color: #D4AF37;
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.form-control {
+  background-color: #252525;
+  border: 1px solid #444;
+  color: #fff;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.form-control:focus {
+  background-color: #2a2a2a;
+  border-color: #D4AF37;
+  color: #fff;
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.2);
+}
+
+/* Buttons */
+.btn-auth {
+  background-color: #D4AF37;
+  color: #121212;
+  font-weight: bold;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  width: 100%;
+  margin-top: 25px;
+  transition: all 0.3s ease;
+}
+
+.btn-auth:hover {
+  background-color: #b8962e;
+  transform: translateY(-2px);
+}
+
+/* Switch Link (Login vs Register) */
+.switch-text {
+  color: #a0a0a0;
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.9rem;
+}
+
+.switch-link {
+  color: #D4AF37;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Password Strength Bar */
+.strength-container {
+  height: 6px;
+  background: #333;
+  margin: 10px 0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.strength-bar {
+  height: 100%;
+  transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+/* The checklist container */
+.password-requirements {
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.password-requirements li {
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+  transition: color 0.3s ease;
+  /* Default: what it looks like when NOT met */
+  color: #666; 
+}
+
+/* The "Victory" state for each requirement */
+.password-requirements li.met {
+  color: #2ecc71 !important; /* Brighter green for dark mode */
+  font-weight: 600;
+}
+
+/* Optional: Add a small checkmark icon via CSS */
+.password-requirements li.met::before {
+  content: '✓ ';
+  margin-right: 5px;
+}

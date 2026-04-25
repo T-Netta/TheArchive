@@ -1,0 +1,19 @@
+# --- Dotnet / C# ---
+bin/
+obj/
+*.db
+*.db-journal
+appsettings.Development.json
+.vs/
+.vscode/
+
+# --- Angular / Node ---
+node_modules/
+dist/
+.angular/
+.editorconfig
+package-lock.json
+
+# --- OS Specific ---
+.DS_Store
+Thumbs.db

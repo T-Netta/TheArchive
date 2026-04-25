@@ -1,0 +1,28 @@
+/* Library Color Palette */
+$dark-carbon: #121212;
+$slate-gray: #1e1e1e;
+$library-gold: #D4AF37;
+$text-muted: #a0a0a0;
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background-color: $dark-carbon;
+  color: #e0e0e0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Custom Scrollbar for that 'Old Library' feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: $dark-carbon;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: $library-gold;
+}

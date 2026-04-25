@@ -1,0 +1,61 @@
+<div class="login-page">
+  <div class="auth-card shadow-lg">
+    
+    <div class="header mb-4">
+      <h2 class="auth-title">{{ isLoginMode ? 'The Archive' : 'Join the Archive' }}</h2>
+      <p class="library-subtitle text-center">
+        {{ isLoginMode ? 'Please present your credentials.' : 'Create a new researcher account.' }}
+      </p>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger animate__animated animate__shakeX mb-3" 
+         style="font-size: 0.9rem; border-left: 4px solid #dc3545;">
+      <i class="bi bi-shield-lock-fill me-2"></i>
+      {{ errorMessage }}
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <div *ngIf="!isLoginMode" class="mb-3">
+        <label class="form-label">Email Address</label>
+        <input type="email" name="email" class="form-control" [(ngModel)]="loginData.email" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input type="text" name="username" class="form-control" [(ngModel)]="loginData.username" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" 
+               [(ngModel)]="loginData.password" (input)="checkPasswordStrength()" required>
+        
+        <div *ngIf="!isLoginMode" class="strength-container">
+          <div class="strength-bar" [style.width]="strengthWidth" [style.background-color]="passwordColor"></div>
+        </div>
+
+        <ul *ngIf="!isLoginMode" class="password-requirements">
+          <li [ngClass]="{ 'met': loginData.password.length >= 8 }">At least 8 characters</li>
+          <li [ngClass]="{ 'met': hasSymbol(loginData.password) }">Contains a special character</li>
+          <li [ngClass]="{ 'met': hasNumber(loginData.password) }">Contains a number</li>
+        </ul>
+      </div>
+
+      <div *ngIf="!isLoginMode" class="mb-3">
+        <label class="form-label">Confirm Secret</label>
+        <input type="password" name="confirm" class="form-control" [(ngModel)]="confirmPassword" required>
+      </div>
+
+      <button type="submit" class="btn btn-auth">
+        {{ isLoginMode ? 'Enter Library' : 'Authorize Account' }}
+      </button>
+
+      <p class="switch-text">
+        {{ isLoginMode ? "First time here?" : "Already a member?" }}
+        <span class="switch-link" (click)="onSwitchMode()">
+          {{ isLoginMode ? 'Register' : 'Login' }}
+        </span>
+      </p>
+    </form>
+  </div>
+</div>
